@@ -1,0 +1,32 @@
+.s5 { background: linear-gradient(#a98fe0 0%, #c9b2ee 34%, #ebcdf0 64%, #ffd9e6 88%); }
+.s5-glow { position: absolute; left: 50%; bottom: calc(-40 * var(--u)); width: calc(680 * var(--u)); height: calc(560 * var(--u)); margin-left: calc(-340 * var(--u)); background: radial-gradient(closest-side, rgba(255, 246, 250, .95), rgba(255, 232, 244, .5) 50%, rgba(255, 220, 240, 0)); }
+.s5-c1 { width: calc(250 * var(--u)); left: calc(-96 * var(--u)); bottom: calc(210 * var(--u)); } .s5-c2 { width: calc(270 * var(--u)); right: calc(-116 * var(--u)); bottom: calc(150 * var(--u)); animation-duration: 21s; } .s5-c3 { width: calc(130 * var(--u)); right: 6%; top: 15%; opacity: .7; animation-duration: 24s; }
+.s5-title { color: #fff; text-shadow: 0 2px 10px rgba(90, 50, 150, .55); font-size: max(22px, calc(30 * var(--u))); }
+.s5-dots { display: flex; gap: 5px; margin-top: calc(9 * var(--u)); } .s5-dots svg { width: calc(20 * var(--u)); display: block; transition: transform .4s var(--ease-pop); } .s5-dots .on svg { transform: scale(1.18); }
+.s5-card-slot { position: relative; flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; perspective: 900px; }
+.s5-card { margin: 0; width: calc(286 * var(--u)); padding: calc(15 * var(--u)) calc(15 * var(--u)) calc(17 * var(--u)); border-radius: calc(28 * var(--u)); background: linear-gradient(#fff, #fff3f7); box-shadow: 0 18px 40px -16px rgba(96, 44, 140, .6), inset 0 0 0 2px #fff; cursor: pointer; }
+.s5-card figcaption { margin-top: calc(10 * var(--u)); min-height: calc(54 * var(--u)); display: grid; place-items: center; font-size: max(18px, calc(24 * var(--u))); line-height: 1.14; font-weight: 620; color: #9c3561; }
+.s5-card figcaption.long { font-size: max(16px, calc(20.5 * var(--u))); }
+.gift-art { display: block; width: 100%; aspect-ratio: 220 / 170; border-radius: calc(18 * var(--u)); overflow: hidden; }
+.s5-card .gift-art { background: linear-gradient(#ffeef3, #f1e7ff); }
+.e-sunrise .gift-art { background: linear-gradient(#bfe3ff, #ffe9d8); } .e-swing .gift-art { background: linear-gradient(#ffeaf1, #fff8ef); } .e-drop .gift-art { background: linear-gradient(#fff1e0, #ffe0ea); } .e-rise .gift-art { background: linear-gradient(#e4dbff, #ffe8ef); }
+.s5-peek { width: calc(190 * var(--u)); align-self: end; margin-bottom: calc(-34 * var(--u)); animation: s5-peek 1s var(--ease-pop) .9s both; } @keyframes s5-peek { from { transform: translateY(90%); opacity: 0; } }
+.s5-boxwrap { position: relative; width: calc(212 * var(--u)); z-index: 3; } .s5-box { position: relative; cursor: pointer; transform-origin: 50% 96%; animation: s5-idle 2.6s ease-in-out infinite; } .s5-box svg { display: block; width: 100%; overflow: visible; }
+@keyframes s5-idle { 0%, 74%, 100% { margin-top: 0; } 80% { margin-top: -9px; } 86% { margin-top: 0; } 90% { margin-top: -5px; } 94% { margin-top: 0; } }
+.s5-beam { position: absolute; left: -30%; right: -30%; bottom: 56%; height: calc(330 * var(--u)); opacity: 0; transform-origin: 50% 100%; background: linear-gradient(to top, rgba(255, 250, 220, .95), rgba(255, 240, 200, 0)); clip-path: polygon(36% 100%, 64% 100%, 100% 0, 0 0); }
+.s5-foot { min-height: max(64px, calc(72 * var(--u))); display: grid; place-items: center; } .s5-hint { padding: 7px 18px 8px; border-radius: 99px; background: rgba(255,255,255,.72); color: #7a4b93; font-size: max(14.5px, calc(16.5 * var(--u))); animation: fade-in .6s; }
+.s5-note { left: calc(50% - 182 * var(--u)); bottom: calc(96 * var(--u)); }
+.s5-photos { position: absolute; left: 0; right: 0; top: 17%; display: flex; justify-content: center; gap: 8px; pointer-events: none; } .s5-photos figure { margin: 0; width: 21%; max-width: 120px; padding: 5px 5px 9px; background: #fff; border-radius: 5px; box-shadow: 0 8px 18px -8px rgba(80, 30, 110, .6); } .s5-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; display: block; } .s5-photos figcaption { font-size: 12px; text-align: center; }
+
+.g-rays { animation: g-spin 22s linear infinite; } @keyframes g-spin { to { transform: rotate(360deg); } }
+.g-draw { stroke-dasharray: 100; animation: g-draw 1s ease-out .55s both; } .g-draw.slow { animation-duration: 1.9s; } @keyframes g-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.g-bird { animation: g-bird 1.5s ease-in-out infinite; } @keyframes g-bird { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(5deg) translateY(-2px); } } .g-beak { animation: g-beak .38s ease-in-out infinite alternate; } @keyframes g-beak { to { transform: rotate(15deg); } }
+.g-note { animation: g-note 1.9s ease-in-out infinite; } @keyframes g-note { 0% { transform: translate(-13px, 9px) scale(.3); opacity: 0; } 35% { opacity: 1; } 100% { transform: translate(12px, -13px) scale(1.1); opacity: 0; } }
+.g-cup { animation: g-cup 2.2s ease-in-out infinite; } .g-cup.r { animation-direction: reverse; } @keyframes g-cup { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+.g-say { animation: g-say 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 30% 100%; } .g-say.b { animation-delay: -1.6s; transform-origin: 80% 100%; } @keyframes g-say { 0%, 100% { transform: scale(.82); opacity: .55; } 35%, 60% { transform: scale(1); opacity: 1; } }
+.g-fall { animation: g-fall .6s cubic-bezier(.4, 0, .7, 1.4) both; } @keyframes g-fall { from { transform: translateY(-150px); opacity: 0; } }
+.g-boop { position: relative; } .g-boop .cat { width: 62%; margin: 5% auto 0; } .g-boop > svg:last-child { position: absolute; width: 34%; right: 2%; top: 47%; animation: g-boop 1.7s ease-in-out infinite; } @keyframes g-boop { 0%, 100% { transform: translateX(34%); } 45%, 58% { transform: translateX(-17%); } }
+.g-tw { animation: g-tw 1.9s ease-in-out infinite; } @keyframes g-tw { 0%, 100% { opacity: .35; } 50% { opacity: 1; } } .g-galaxy { animation: g-gal 4s ease-in-out infinite; transform-origin: 108px 90px; } @keyframes g-gal { 0%, 100% { transform: scale(1) skewX(-3deg); } 50% { transform: scale(1.05, 1.07) skewX(4deg); } }
+.g-mirror { position: relative; } .g-mirror svg { width: 100%; display: block; } .g-mirror-cat { position: absolute; left: 26.5%; width: 47%; top: 19%; clip-path: inset(-20% 0 13% 0); }
+.g-name { font-family: 'Hand', cursive; font-weight: 700; font-size: 33px; fill: #9a5a24; }
+[data-motion='less'] .s5 * { animation: none !important; }

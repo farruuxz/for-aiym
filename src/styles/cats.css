@@ -1,0 +1,60 @@
+.cat { display: block; overflow: visible; user-select: none; -webkit-user-select: none; --lx: 0px; --ly: 0px; }
+.cat * { transform-box: view-box; }
+.cat-tap { cursor: pointer; touch-action: manipulation; outline: none; -webkit-tap-highlight-color: transparent; }
+.cat-tap:focus-visible { outline: 3px solid #a88df0; outline-offset: 6px; border-radius: 40px; }
+
+.cat-pop { transform-origin: 150px 200px; }
+.cat-ear { transform-origin: 90px 100px; transition: transform .32s cubic-bezier(.3, 1.7, .5, 1); }
+.cat-ear-tw { transform-origin: 90px 100px; animation: cat-ear 6.4s infinite; }
+.cat-ear-tw.r { animation-duration: 7.9s; animation-delay: -2.6s; }
+@keyframes cat-ear { 0%, 88%, 100% { transform: rotate(0); } 90% { transform: rotate(-9deg); } 92% { transform: rotate(5deg); } 94% { transform: rotate(-6deg); } 96% { transform: rotate(0); } }
+
+.cat-breathe { transform-origin: 150px 314px; animation: cat-breathe 3.4s ease-in-out infinite; }
+@keyframes cat-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.008, .985); } }
+.cat-head { transform-origin: 150px 200px; animation: cat-head 3.4s ease-in-out infinite -.35s; }
+@keyframes cat-head { 0%, 100% { transform: translateY(0) rotate(-.7deg); } 50% { transform: translateY(2.2px) rotate(.8deg); } }
+
+.cat-look { transform: translate(var(--lx), var(--ly)); transition: transform .22s ease-out; }
+.cat-blink { transform-box: fill-box; transform-origin: center; animation: cat-blink 4.6s infinite; }
+@keyframes cat-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.06); } 98% { transform: scaleY(1.03); } }
+.cat-eye-in { transform-box: fill-box; transform-origin: center; animation: cat-eye-in .2s ease-out; }
+@keyframes cat-eye-in { from { transform: scaleY(.08); } }
+.cat-mouth-in { animation: cat-mouth-in .22s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes cat-mouth-in { from { transform: scale(.3); } }
+.cat-shine { animation: cat-shine 2.3s ease-in-out infinite; }
+@keyframes cat-shine { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(.9px, .5px); } 60% { transform: translate(-.7px, .9px); } }
+.cat-beat { transform-box: fill-box; transform-origin: center; animation: cat-beat .72s ease-in-out infinite; }
+@keyframes cat-beat { 0%, 100% { transform: scale(.94); } 40% { transform: scale(1.12); } }
+.cat-dizzy { transform-box: fill-box; transform-origin: center; animation: cat-spin 1.4s linear infinite; }
+@keyframes cat-spin { to { transform: rotate(360deg); } }
+.cat-blush { transition: opacity .4s; }
+
+.cat-arm { transition: transform .42s cubic-bezier(.3, 1.55, .5, 1); }
+.cat-arm-wave { animation: cat-wave 1s ease-in-out infinite; }
+@keyframes cat-wave { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(16deg); } }
+.cat-arm-wiggle { animation: cat-wiggle .9s ease-in-out infinite; }
+.cat-arm-wiggle.r { animation-direction: reverse; }
+@keyframes cat-wiggle { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+
+[data-motion='less'] .cat *, [data-motion='less'] .cat { animation: none !important; transition: none !important; }
+
+.cat-head.h2 { animation-delay: -1.9s; }
+.leg { animation: leg-a .42s linear infinite; }
+.leg-b, .leg-b2 { animation-name: leg-b; }
+.leg-a2 { animation-delay: -.07s; }
+.leg-b2 { animation-delay: -.07s; }
+@keyframes leg-a { 0%, 100% { transform: rotate(52deg); } 50% { transform: rotate(-58deg); } }
+@keyframes leg-b { 0%, 100% { transform: rotate(-58deg); } 50% { transform: rotate(52deg); } }
+.run-body { transform-origin: 160px 200px; animation: run-body .42s ease-in-out infinite; }
+@keyframes run-body { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-17px) rotate(4deg); } }
+.run-head { transform-origin: 150px 200px; animation: run-head .42s ease-in-out infinite -.1s; }
+@keyframes run-head { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-4deg); } }
+.run-shadow { transform-box: fill-box; transform-origin: center; animation: run-shadow .42s ease-in-out infinite; }
+@keyframes run-shadow { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.78); } }
+.run-scarf { transform-origin: 176px 156px; animation: run-scarf .42s ease-in-out infinite; }
+@keyframes run-scarf { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
+.prop-beat { animation: cat-beat .9s ease-in-out infinite; }
+.prop-steam { animation: prop-steam 2.4s ease-in-out infinite; }
+@keyframes prop-steam { 0%, 100% { opacity: .25; transform: translateY(4px); } 50% { opacity: .95; transform: translateY(-4px); } }
+.prop-cape { animation: prop-cape 1.1s ease-in-out infinite; }
+@keyframes prop-cape { 0%, 100% { transform: skewX(-3deg) scaleX(1); } 50% { transform: skewX(4deg) scaleX(1.05); } }

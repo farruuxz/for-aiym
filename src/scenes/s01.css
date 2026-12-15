@@ -1,0 +1,17 @@
+.s1 { background: linear-gradient(#c9b4ee 0%, #ecc3e2 26%, #ffd5dc 50%, #ffeae0 74%); }
+.s1-sun { position: absolute; left: 50%; bottom: calc(150 * var(--u)); width: calc(620 * var(--u)); height: calc(620 * var(--u)); margin-left: calc(-310 * var(--u)); border-radius: 50%; background: radial-gradient(circle, #fffdf2 0 18%, rgba(255, 246, 220, .85) 26%, rgba(255, 226, 206, .4) 48%, rgba(255, 214, 220, 0) 70%); animation: s1-sun 2.6s ease-out both; }
+@keyframes s1-sun { from { transform: translateY(46%) scale(.8); opacity: 0; } }
+.s1-c1 { width: calc(230 * var(--u)); left: calc(-76 * var(--u)); top: 33%; } .s1-c2 { width: calc(260 * var(--u)); right: calc(-118 * var(--u)); top: 43%; animation-duration: 21s; } .s1-c3 { width: calc(130 * var(--u)); left: 8%; top: 13%; opacity: .8; animation-duration: 26s; }
+.s1-far { overflow: visible; left: 0; width: 100%; height: calc(190 * var(--u)); bottom: calc(190 * var(--u)); }
+.s1-hill { left: 0; width: 100%; height: calc(270 * var(--u)); bottom: 0; }
+.s1-sakura { width: calc(270 * var(--u)); right: calc(-34 * var(--u)); top: calc(-8 * var(--u)); opacity: .96; }
+.s1-ground { left: 50%; bottom: calc(112 * var(--u)); width: calc(390 * var(--u)); height: calc(290 * var(--u)); margin-left: calc(-195 * var(--u)); }
+.s1-cat { position: absolute; left: calc(70 * var(--u)); bottom: 0; width: calc(236 * var(--u)); }
+.s1-mail { position: absolute; width: calc(88 * var(--u)); left: calc(292 * var(--u)); bottom: calc(34 * var(--u)); }
+.s1-note { left: calc(50% - 178 * var(--u)); bottom: calc(150 * var(--u)); }
+.s1-text { width: min(100%, 520px); display: grid; gap: calc(11 * var(--u)); transition: opacity .4s; text-shadow: 0 1px 0 rgba(255,255,255,.55); padding-top: calc(46 * var(--u)); }
+.s1-text .t-xl { color: #a8335f; font-size: calc(39.5 * var(--u)); white-space: nowrap; margin-bottom: calc(4 * var(--u)); }
+.s1-big { position: absolute; inset: 0; z-index: 20; }
+.s1-veil { position: absolute; inset: 0; background: radial-gradient(circle at 50% 47%, rgba(255, 250, 252, .94), rgba(255, 214, 228, .72)); }
+.s1-big .env { position: absolute; left: 50%; top: 47%; margin: calc(-105 * var(--u)) 0 0 calc(-150 * var(--u)); opacity: 0; }
+.s1-letter { width: 100%; height: 100%; } .s1-seal { width: calc(74 * var(--u)); display: block; filter: drop-shadow(0 3px 4px rgba(140, 20, 60, .4)); }

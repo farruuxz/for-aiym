@@ -1,0 +1,13 @@
+.s8 { background: linear-gradient(#5b4f9b 0%, #9a77b9 26%, #e79fb7 46%, #ffd2a8 59%); color: #fff; touch-action: none; }
+.s8-sun { position: absolute; left: 50%; top: 40%; width: calc(420 * var(--u)); height: calc(420 * var(--u)); margin-left: calc(-210 * var(--u)); border-radius: 50%; background: radial-gradient(circle, #fff6dc 0 17%, rgba(255, 232, 184, .75) 22%, rgba(255, 214, 170, .28) 48%, rgba(255, 210, 170, 0) 70%); }
+.s8-back { left: 0; width: 100%; top: calc(56% - 176 * var(--u)); height: calc(210 * var(--u)); overflow: visible; }
+.s8-ground { left: 0; right: 0; bottom: 0; top: 56%; background: linear-gradient(#8fc49a, #5c9c84 34%, #3f7a70 78%, #2c5a55); } .s8-ground::before { content: ''; position: absolute; left: -10%; right: -10%; top: calc(-16 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; background: #8fc49a; }
+.s8-grass { left: 0; width: 100%; bottom: 0; height: calc(98 * var(--u)); overflow: visible; pointer-events: none; }
+.s8-cat { position: absolute; right: calc(50% - 190 * var(--u)); bottom: calc(52 * var(--u)); width: calc(122 * var(--u)); z-index: 5; transition: transform .8s var(--ease-pop); }
+.s8-note { left: calc(50% - 184 * var(--u)); top: calc(56% + 4 * var(--u)); z-index: 6; }
+.s8-egg { position: absolute; left: calc(50% - 178 * var(--u)); bottom: calc(46 * var(--u)); width: calc(54 * var(--u)); min-width: 44px; padding: 8px; border: 0; background: none; z-index: 6; transform: rotate(-16deg); animation: s8-egg 6s ease-in-out infinite; } .s8-egg svg { display: block; width: 100%; } .s8-egg.was { opacity: .55; } @keyframes s8-egg { 0%, 86%, 100% { transform: rotate(-16deg); } 89% { transform: rotate(-7deg); } 92% { transform: rotate(-22deg); } 95% { transform: rotate(-12deg); } }
+.s8-tufts { left: calc(50% - 190 * var(--u)); bottom: calc(40 * var(--u)); width: calc(78 * var(--u)); z-index: 7; pointer-events: none; }
+.s8-ui { pointer-events: none; z-index: 10; } .s8-ui .btn { pointer-events: auto; }
+.s8-text { width: min(100%, 480px); display: grid; gap: calc(10 * var(--u)); text-shadow: 0 1px 9px rgba(60, 36, 100, .7); font-weight: 560; padding-top: calc(6 * var(--u)); }
+.s8-hint { padding: 7px 18px 8px; border-radius: 99px; background: rgba(255,255,255,.88); color: #3f6a60; font-size: max(14.5px, calc(16.5 * var(--u))); margin-bottom: 6px; }
+[data-motion='less'] .s8 * { animation: none !important; }
