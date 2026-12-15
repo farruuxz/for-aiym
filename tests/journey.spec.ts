@@ -107,12 +107,7 @@ test('весь путь от письма до последней главы', a
     await expect(scene(page, 10)).toBeVisible({ timeout: 20_000 });
     const yes = page.getByRole('button', { name: 'Давай поговорим ♡' });
     await yes.waitFor({ timeout: 60_000 }); await page.waitForTimeout(900); await checkLayout(page, 'сцена 10'); await shot(page, '10', P);
-    await page.getByRole('button', { name: 'Мне нужно время' }).click({ force: true }); await expect(page.locator('.s10-ans')).toContainText(''); await expect(page.locator('[aria-label="Возьми столько времени, сколько тебе нужно."]')).toBeVisible();
-    await page.waitForTimeout(6800); await checkLayout(page, 'ответ «время»'); await shot(page, '10-время', P);
-    await page.getByRole('button', { name: 'Вернуться к вопросу' }).click({ force: true }); await yes.waitFor(); await page.waitForTimeout(900);
-    await page.getByRole('button', { name: 'Я пока не готова' }).click({ force: true }); await expect(page.locator('[aria-label="Ты ничего мне не должна."]')).toBeVisible();
-    await page.waitForTimeout(6800); await checkLayout(page, 'ответ «не готова»'); await shot(page, '10-не-готова', P);
-    await page.getByRole('button', { name: 'Вернуться к вопросу' }).click({ force: true }); await yes.waitFor(); await page.waitForTimeout(900);
+    await expect(page.locator('.s10-btns button')).toHaveCount(1);
     await yes.click({ force: true }); await expect(page.locator('[aria-label="Спасибо, Айым ♡"]')).toBeVisible(); await page.waitForTimeout(1400); await shot(page, '10-салют', P); await page.waitForTimeout(6000);
     await checkLayout(page, 'ответ «да»'); await shot(page, '10-да', P);
     await expect(page.locator('.s10-after').getByText('Написать Фарруху')).toBeVisible();

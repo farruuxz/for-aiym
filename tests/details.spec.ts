@@ -52,6 +52,17 @@ test('спрятанные записки, лунная карта и звук',
   expect(errors).toEqual([]);
 });
 
+test('последняя сцена: одна кнопка, салют и сообщение для чата', async ({ page, context }, info) => {
+  const errors = watch(page); if (info.project.name.startsWith('Android')) await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('?q=2#10'); const yes = page.getByRole('button', { name: 'Давай поговорим ♡' }); await yes.waitFor({ timeout: 60_000 }); await page.waitForTimeout(900);
+  await expect(page.locator('.s10-btns button')).toHaveCount(1); await expect(page.locator('.s10')).not.toContainText(/нужно время|не готова/);
+  await checkLayout(page, 'вопрос'); await touchable(page, '.s10-btns .btn-main'); await shot(page, '10-вопрос', info.project.name);
+  await yes.click({ force: true }); await expect(page.locator('[aria-label="Давай попробуем сделать всё лучше."]')).toBeVisible(); await page.waitForTimeout(7500); await checkLayout(page, 'ответ'); await shot(page, '10-ответ', info.project.name);
+  const write = page.locator('.s10-after .btn-main'); await expect(write).toHaveText('Написать Фарруху'); await touchable(page, '.s10-after .btn-main');
+  if ((await write.evaluate((e) => e.tagName)) === 'BUTTON') { await write.click({ force: true }); await expect(page.locator('.s10-toast')).toBeVisible(); }
+  expect(errors).toEqual([]);
+});
+
 test('музыка начинает играть после первого касания', async ({ page }) => {
   await page.addInitScript(() => { const W = window as unknown as { tracks: HTMLAudioElement[] }; W.tracks = []; const A = window.Audio; window.Audio = function (src?: string) { const a = new A(src); W.tracks.push(a); return a; } as unknown as typeof Audio; });
   await page.goto('?q=1'); await page.waitForTimeout(1200);
