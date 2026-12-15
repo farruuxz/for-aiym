@@ -1,24 +1,28 @@
 name: Публикация сайта
 
-# Каждый push в main собирает сайт и обновляет его на GitHub Pages.
+# Каждый push в main собирает сайт и кладёт готовые файлы в ветку gh-pages.
+# Оттуда GitHub Pages сам обновляет https://<логин>.github.io/<репозиторий>/
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
 jobs:
-  build:
-    name: Сборка
+  publish:
+    name: Сборка и публикация
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -30,32 +34,46 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+          SITE_URL: ${{ env.SITE }}
+      - uses: actions/checkout@v7
         with:
-          path: dist
-
-  deploy:
-    name: Публикация
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    outputs:
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+          ref: gh-pages
+          path: site
+      - name: Новая версия в ветке gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rsync -a --delete --exclude .git dist/ site/
+          touch site/.nojekyll
+          cd site
+          git add -A
+          if git diff --cached --quiet; then echo "Сайт не изменился"; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Готовая сборка сайта из ${GITHUB_SHA::7}"
+          git push origin HEAD:gh-pages
+          # Просим Pages обновиться: сам по себе push из Actions его не всегда будит
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+      - name: Ждём, пока новая версия откроется
+        run: |
+          want=$(sha256sum < dist/index.html)
+          for i in $(seq 1 60); do
+            got=$(curl -fsSL "$SITE?v=$GITHUB_RUN_ID-$i" | sha256sum) || true
+            if [ "$got" = "$want" ]; then echo "Новая версия открывается: $SITE"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::Сайт не обновился за 10 минут"
+          exit 1
 
   live:
-    name: Проверка опубликованного сайта
-    needs: deploy
+    name: Проверка опубликованного сайта (${{ matrix.phone }})
+    needs: publish
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        phone: ['Android 390', 'iPhone']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -63,14 +81,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test journey --project="Android 390"
+      - run: npx playwright install --with-deps ${{ matrix.phone == 'iPhone' && 'webkit' || 'chromium' }}
+      - run: npx playwright test journey --project="${{ matrix.phone }}"
         env:
-          SITE: ${{ needs.deploy.outputs.url }}
+          WEBKIT: ${{ matrix.phone == 'iPhone' && '1' || '' }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: Снимки опубликованного сайта
+          name: Снимки опубликованного сайта, ${{ matrix.phone }}
           path: |
             screenshots
             test-results

@@ -60,9 +60,9 @@ npm run build && npm test
 
 ## Публикация
 
-Сайт публикуется бесплатно через GitHub Pages. Сборку и публикацию делает [`deploy.yml`](.github/workflows/deploy.yml) после каждого push в `main`.
+Сайт публикуется бесплатно через GitHub Pages. После каждого push в `main` [`deploy.yml`](.github/workflows/deploy.yml) собирает его, кладёт готовые файлы в ветку `gh-pages` и проверяет открывшийся сайт на Android и iPhone. Саму ветку `gh-pages` руками менять не нужно.
 
-Один раз нужно включить: **Settings → Pages → Source → GitHub Actions**.
+Если публикация вдруг выключится: **Settings → Pages → Source → Deploy from a branch → `gh-pages`, / (root)**.
 
 Путь к сайту совпадает с именем репозитория. В GitHub Actions он подставляется сам, для локальной сборки указан в `vite.config.ts`.
 

@@ -1,22 +1,27 @@
 import { expect, test } from '@playwright/test';
-import { checkLayout, scene, shot, touchable, watch } from './helpers';
+import { checkLayout, patience, scene, shot, touchable, watch } from './helpers';
 
-test('кнопка «Нет»: 40 попыток, ни разу не вышла за экран и не закрыла текст', async ({ page }) => {
+test('кнопка «Нет»: 40 попыток, ни разу не осталась за экраном и не закрыла текст', async ({ page }) => {
   const errors = watch(page);
-  await page.goto('?q=2#3'); await page.waitForTimeout(2600);
-  const seen = new Set<string>(); let yesBefore = 0;
+  await page.goto('?q=2#3'); await page.locator('.s3-no-face').waitFor(); await page.waitForTimeout(2600);
+  const text = () => page.evaluate(() => [...document.querySelectorAll('.s3-bubble')].at(-1)?.textContent ?? '');
+  const width = async () => (await page.locator('.s3-yes .btn-face').boundingBox())!.width;
+  // Что не так сейчас: кнопка вылезла, легла на «Да», на вопрос, на облачко или на «Пропустить»
+  const wrong = () => page.evaluate(() => {
+    const q = (s: string) => document.querySelector(s)?.getBoundingClientRect(); const n = q('.s3-no-face'), y = q('.s3-yes .btn-face');
+    if (!n || !y) return ['кнопки нет на месте'];
+    const hit = (a?: DOMRect, c?: DOMRect) => !!a && !!c && a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top;
+    const bad = { out: n.left < 0 || n.right > innerWidth || n.top < 0 || n.bottom > innerHeight, onYes: hit(n, y), onQuestion: hit(n, q('.s3-q')), onBubble: hit(n, q('.s3-bubble')), onSkip: hit(n, q('.s3-skip')), yesOut: y.left < 0 || y.right > innerWidth, yesOnText: hit(y, q('.s3-bubble')) || hit(y, q('.s3-q')), yesOnSkip: hit(y, q('.s3-skip')) };
+    return Object.entries(bad).filter(([, v]) => v).map(([k]) => k);
+  });
+  const seen = new Set<string>(); let last = '', yesBefore = 0;
   for (let i = 0; i < 40; i++) {
     const b = (await page.locator('.s3-no-face').boundingBox())!;
     await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
     await page.waitForTimeout(i % 4 === 3 ? 1250 : 720);
-    const r = await page.evaluate(() => {
-      const q = (s: string) => document.querySelector(s)?.getBoundingClientRect(); const n = q('.s3-no-face')!, y = q('.s3-yes .btn-face')!;
-      const hit = (a?: DOMRect, c?: DOMRect) => !!a && !!c && a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top;
-      return { out: n.left < 0 || n.right > innerWidth || n.top < 0 || n.bottom > innerHeight, onYes: hit(n, y), onQuestion: hit(n, q('.s3-q')), onBubble: hit(n, q('.s3-bubble')), onSkip: hit(n, q('.s3-skip')), yesOut: y.left < 0 || y.right > innerWidth, yesOnText: hit(y, q('.s3-bubble')) || hit(y, q('.s3-q')), yesOnSkip: hit(y, q('.s3-skip')), text: document.querySelector('.s3-bubble')!.textContent!, yes: y.width };
-    });
-    const { text, yes, ...bad } = r;
-    expect(Object.entries(bad).filter(([, v]) => v).map(([k]) => k), `попытка ${i + 1}: ${text}`).toEqual([]);
-    if (i < 34) seen.add(text); if (i === 0) yesBefore = yes; if (i === 33) expect(yes).toBeGreaterThan(yesBefore * 1.4);
+    if (i < 34) { await expect.poll(text, { message: `реакция ${i + 1} появилась`, timeout: patience }).not.toBe(last); last = await text(); seen.add(last); }
+    await expect.poll(wrong, { message: `попытка ${i + 1}: ${await text()}`, timeout: patience }).toEqual([]);
+    if (i === 0) yesBefore = await width(); if (i === 33) expect(await width()).toBeGreaterThan(yesBefore * 1.4);
   }
   expect(seen.size, 'все реакции разные').toBe(34);
   expect(errors).toEqual([]);

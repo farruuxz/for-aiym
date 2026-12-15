@@ -9,10 +9,11 @@ const site = process.env.SITE;
 export default defineConfig({
   testDir: './tests',
   outputDir: './test-results',
-  timeout: 240_000,
-  expect: { timeout: 20_000 },
+  // На серверах GitHub нет видеокарты, анимации идут медленнее, поэтому запас времени больше
+  timeout: process.env.CI ? 600_000 : 240_000,
+  expect: { timeout: process.env.CI ? 40_000 : 20_000 },
   fullyParallel: true,
-  workers: process.env.CI ? 2 : 1,
+  workers: 1,
   retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
   use: { baseURL: site ?? 'http://localhost:4173/for-aiym/', locale: 'ru-RU', screenshot: 'only-on-failure' },

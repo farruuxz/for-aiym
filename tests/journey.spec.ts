@@ -70,7 +70,7 @@ test('весь путь от письма до последней главы', a
   });
 
   await test.step('7. Поймай моё сердечко', async () => {
-    await expect(scene(page, 7)).toBeVisible({ timeout: 20_000 });
+    await expect(scene(page, 7)).toBeVisible({ timeout: 20_000 }); await page.locator('.s7-cat').waitFor();
     for (let i = 0; i < 90 && (await page.locator('.s7-in').count()) < 7; i++) {
       const p = await page.evaluate(() => { const top = document.querySelector('.s7-cat')!.getBoundingClientRect().top; const r = [...document.querySelectorAll('.s7-drop')].map((e) => e.getBoundingClientRect()).filter((q) => q.top > 30 && q.bottom < top + 30 && q.left > 0 && q.right < innerWidth).sort((a, b) => b.top - a.top)[0]; return r ? [r.left + r.width / 2, r.top + r.height / 2 + 4] : null; });
       if (p) await page.touchscreen.tap(p[0], p[1]); await page.waitForTimeout(420);

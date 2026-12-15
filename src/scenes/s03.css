@@ -13,7 +13,7 @@
 .s3-floor { position: absolute; left: 50%; bottom: calc(-12 * var(--u)); width: calc(300 * var(--u)); height: calc(46 * var(--u)); margin-left: calc(-150 * var(--u)); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 170, 192, .6), rgba(255, 170, 192, 0)); }
 .s3-her { position: absolute; right: calc(-6 * var(--u)); bottom: calc(14 * var(--u)); width: calc(168 * var(--u)); animation: s3-her .6s var(--ease-pop) both; } @keyframes s3-her { from { transform: translateX(70%) rotate(20deg); opacity: 0; } }
 .s3[data-act='two'] .s3-cat { left: calc(26 * var(--u)); }
-.s3-bubble-slot { position: absolute; left: 0; right: 0; bottom: calc(246 * var(--u)); min-height: calc(62 * var(--u)); display: grid; place-items: end center; }
+.s3-bubble-slot { position: absolute; left: 0; right: 0; bottom: calc(246 * var(--u)); min-height: calc(74 * var(--u)); display: grid; place-items: end center; }
 .s3-bubble { position: relative; max-width: 94%; padding: calc(10 * var(--u)) calc(20 * var(--u)) calc(11 * var(--u)); border-radius: calc(26 * var(--u)); background: #fff; color: #7a3a58; font-size: max(16px, calc(20.5 * var(--u))); line-height: 1.16; text-align: center; box-shadow: 0 8px 22px -10px rgba(190, 70, 120, .55); animation: s3-bub .42s var(--ease-pop) both; transform-origin: 50% 116%; }
 .s3-bubble::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: 20px; height: 20px; margin-left: -10px; background: #fff; border-radius: 4px 2px 6px 2px; transform: rotate(45deg); z-index: -1; }
 @keyframes s3-bub { from { transform: scale(.4) rotate(-5deg); opacity: 0; } }

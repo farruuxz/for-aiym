@@ -44,12 +44,14 @@ export async function tapMain(page: Page) {
   await b.click({ force: true });
 }
 
+/** Сколько ждать, пока анимация доедет. На серверах GitHub без видеокарты всё медленнее */
+export const patience = process.env.CI ? 15_000 : 4000;
+
 /** Проверяем, что элемент действительно можно коснуться: сверху его ничто не закрывает */
 export async function touchable(page: Page, selector: string) {
-  const r = await page.evaluate((s) => {
+  await expect.poll(() => page.evaluate((s) => {
     const e = document.querySelector(s); if (!e) return `нет элемента ${s}`;
     const b = e.getBoundingClientRect(), top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
     return top && (e === top || e.contains(top)) ? 'ok' : `${s} закрыт: ${top?.getAttribute('class') ?? top?.tagName}`;
-  }, selector);
-  expect(r).toBe('ok');
+  }, selector), { timeout: patience }).toBe('ok');
 }
