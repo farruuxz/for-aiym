@@ -77,7 +77,7 @@ export default function S01Hello({ next }: SceneProps) {
       .call(() => { sound.seal(); fx.sparkles(to.x, to.y, 16, 60); })
       .to(seal, { scale: 1.5, opacity: 0, duration: 0.26, ease: 'power2.out' })
       .to(flap, { rotateX: 180, duration: 0.55, ease: 'power2.inOut' }, '-=0.12')
-      .set(flap, { zIndex: -1 }, '-=0.28')
+      .set(flap, { zIndex: -1, attr: { class: 'env-flap turned' } }, '-=0.275')
       .call(() => { sound.gift(); fx.heartShape(to.x, to.y - 40 * env.u, 46, 1); fx.hearts(to.x, to.y - 40 * env.u, 46, 1.35); }, undefined, '-=0.2')
       .to(letter, { yPercent: -62, duration: 0.7, ease: 'back.out(1.4)' }, '-=0.16')
       .call(() => fx.bubbles(40, 0.9), undefined, '-=0.35')

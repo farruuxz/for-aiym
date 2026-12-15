@@ -42,7 +42,7 @@ export default function S09Letter({ next }: SceneProps) {
       .to(q('.seal-r'), { x: 17, y: 40, rotate: 34, opacity: 0, duration: 0.66, ease: 'power2.in' }, 0.12)
       .call(() => sound.paper(), undefined, 0.5)
       .to(q('.env-flap'), { rotateX: 180, duration: 0.85, ease: 'power2.inOut' }, 0.5)
-      .set(q('.env-flap'), { zIndex: -1 }, 0.95)
+      .set(q('.env-flap'), { zIndex: -1, attr: { class: 'env-flap turned' } }, 0.925)
       .to(q('.env-letter'), { yPercent: -70, duration: 0.95, ease: 'power3.out' }, 1.15)
       .call(() => { sound.paper(); sound.rise(5); fx.sparkles(env.w / 2, env.h * 0.34, 22, 180); }, undefined, 1.2)
       .to(el, { y: env.h * 0.62, rotate: -5, duration: 0.8, ease: 'power2.in' }, 1.95);
